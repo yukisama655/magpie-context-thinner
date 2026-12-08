@@ -28,6 +28,7 @@ OpenAI-compatible). Part of the Hephaestus `token-optimize` subsystem.
 | `volatileReport` | on | CacheAligner-lite: counts messages carrying volatile tokens (ISO timestamps, epoch-ms, long hex) that can never freeze — reported in the ledger, **never rewritten** | Pure instrumentation |
 | `purgeErrors` | **off** | An errored tool output older than `purgeAfterTurns` messages → placeholder + recall; the fact of the error survives, the bulk goes to archive (leanctx PurgeErrorsStrategy) | Opt-in; fresh errors in the protected zone stay verbatim |
 | `structuralAssert` | on | leanctx agent-structural invariants checked before send: message count, roles, tool-id linkage, tool_use arguments byte-identical — violation ⇒ the ORIGINAL request is sent (fail-closed to passthrough) | Default-on safety net; checker bug never blocks (verifier fail-open) |
+| `meter` | **off** | Appends one line to the tail of the newest user message — `[context-thinner:meter] ctx 41.8k tok · cut 1.3k (3.2%)` — so the model can see the size of what it carries ([Freehand](https://github.com/microsoft/FreeHand)'s meter, not its instructions) | Tail only, so the prefix stays byte-identical and the provider cache is untouched; costs ~7 tok a turn, and the page prices that against this very engine |
 
 Protection rules (loss-tolerance router, leanctx-style): JSON, code fences, stack
 traces / error-like text, key-dense structured blobs, `system` messages, non-string

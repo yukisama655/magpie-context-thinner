@@ -26,7 +26,8 @@
         "volatileReport": true,
         "codeFold": false,
         "purgeErrors": false,
-        "microSkills": false
+        "microSkills": false,
+        "meter": false
       },
       "maxChars": 4000,
       "minDupLen": 120,

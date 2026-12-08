@@ -145,6 +145,7 @@ export function buildStats(rows: Array<Record<string, unknown>>, nowMs: number, 
       restoredSavedTok: sum("restoredSavedTok"),
       toolsPrunedTok: sum("toolsPrunedTok"),
       volatileMsgs: sum("volatileMsgs"),
+      meterTok: sum("meterTok"),
     },
     recent: req.map((r) => ({
       t: r.t,

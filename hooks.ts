@@ -16,6 +16,7 @@ import { RETAIN_DAYS, publishStats, recordRow, shouldPrune, markPruned } from ".
 import { sessionKey, getFrozenAsync, record, persist } from "./lib/freeze.ts"
 import type { AgentBody, ChatMessage, FormatterOpts, FuzzyIndexEntry, HookContext, ParsedOptions, RawOptions, TextBlock } from "./lib/types.ts"
 import { applyLlmlingua, getLlmlingua, writeBack } from "./lib/llmlingua.ts"
+import { appendMeter, meterLine } from "./lib/meter.ts"
 
 const store = createStore()
 
@@ -78,7 +79,7 @@ function warnOption(warnings: string[], message: string): void {
 }
 
 const TOP_LEVEL_KEYS = new Set(["enabled", "engines", "maxChars", "minDupLen", "protectNewest", "relevanceMinChars", "minRelevanceSavings", "purgeAfterTurns", "fuzzyThreshold", "toolsMinPrompts", "freezeTtlMs", "coreTools"])
-const ENGINE_KEYS = new Set(["dedup", "lite", "truncate", "formatters", "staleReads", "toolsPrune", "purgeErrors", "structuralAssert", "codeFold", "volatileReport", "relevance", "fuzzyDedup", "terseOutput", "llmlingua", "microSkills"])
+const ENGINE_KEYS = new Set(["dedup", "lite", "truncate", "formatters", "staleReads", "toolsPrune", "purgeErrors", "structuralAssert", "codeFold", "volatileReport", "relevance", "fuzzyDedup", "terseOutput", "llmlingua", "microSkills", "meter"])
 
 function parseOptions(options: RawOptions | undefined): ParsedOptions {
   const o = options || {}
@@ -131,6 +132,7 @@ function parseOptions(options: RawOptions | undefined): ParsedOptions {
       terseOutput: e.terseOutput === true, // opt-in: appends a tone suffix to the system prompt
       llmlingua: e.llmlingua === true, // opt-in: model-based prose pruning (tinybert, downloads on first use)
       microSkills: e.microSkills === true, // opt-in: learn repeated shell commands, inject on session start
+      meter: e.meter === true, // opt-in: one line per turn telling the model how big its context is
     },
     maxChars: Number.isFinite(o.maxChars) && (o.maxChars as number) >= 200 ? (o.maxChars as number) : 4000,
     minDupLen: Number.isFinite(o.minDupLen) && (o.minDupLen as number) >= 20 ? (o.minDupLen as number) : 120,
@@ -313,6 +315,14 @@ export async function onRequest(body: AgentBody, ctx: HookContext): Promise<Agen
       await store.ledger({ t: new Date().toISOString(), kind: "inflation-guard", agent: ctx.agent || "", model: body.model || "", inTok, outTok: netTok })
       if (!isAgentBody(beforeBody) || !beforeBody.messages) return undefined
       return beforeBody
+    }
+
+    // The meter goes in last, after the inflation guard has already judged the transform. The line is
+    // overhead and is priced as overhead (meterTok): counted as pipeline output it would let a thin
+    // turn look like a swollen one and trip the guard.
+    if (cfg.engines.meter) {
+      const line = meterLine({ ctxTok: inTok, savedTok })
+      out.stats.meterTok = appendMeter(body.messages, line) > 0 ? countTokens(line) : 0
     }
 
     // freeze the fresh (first-send) messages: hash of ORIGINAL → transformed bytes

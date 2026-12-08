@@ -21,12 +21,15 @@ let strings = {}
 let metric = "pct"
 
 const ENGINE_LABELS = [
-["dedup", "dedup (repeats)", "dedupCount", "dedupBytes"],
-["formatters", "formatters (grep/git/test/json)", "fmtCount", "fmtBytes"],
-["lite", "lite (whitespace)", null, "liteBytes"],
-["truncate", "truncate (cut text)", "truncCount", "truncBytes"],
-["relevance", "relevance (per question)", "relevanceCount", "relevanceBytes"],
-["struct", "freeze (old bytes)", "frozenCount", null],
+["dedup", "dedup (repeats)", "dedupCount", "dedupBytes", "B"],
+["formatters", "formatters (grep/git/test/json)", "fmtCount", "fmtBytes", "B"],
+["lite", "lite (whitespace)", null, "liteBytes", "B"],
+["truncate", "truncate (cut text)", "truncCount", "truncBytes", "B"],
+["relevance", "relevance (per question)", "relevanceCount", "relevanceBytes", "B"],
+["struct", "freeze (old bytes)", "frozenCount", null, null],
+// The meter is the one row that costs instead of saving: it is priced in tokens and shown with a
+// minus, so the table never implies the meter pays for itself.
+["meter", "meter (one line per turn)", null, "meterTok", "tok"],
 ]
 
 function div(cls, text) {
@@ -139,14 +142,14 @@ const cfg = (stats.config && stats.config.engines) || {}
 const e = stats.engines || {}
 const body = el("engines")
 body.textContent = ""
-for (const [key, label, countKey, bytesKey] of ENGINE_LABELS) {
+for (const [key, label, countKey, bytesKey, unit] of ENGINE_LABELS) {
 // freeze is not a config flag: it is always on, so its row always reads "on".
 const on = key === "struct" ? true : cfg[key] !== false
 const picks = countKey ? e[countKey] || 0 : null
 const bytes = bytesKey ? e[bytesKey] || 0 : null
 const saved = bytes == null
 ? (key === "struct" ? tok(e.restoredSavedTok || 0) + (t.tokUnit || "") : "–")
-: num(bytes) + " B"
+: unit === "tok" ? "−" + tok(bytes) + (t.tokUnit || "") : num(bytes) + " B"
 append(body, [
 cell({ node: chip(on, on ? t.on : t.off) }),
 cell(label),

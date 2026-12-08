@@ -81,6 +81,7 @@ export interface EngineFlags {
   purgeErrors?: boolean
   volatileReport?: boolean
   structuralAssert?: boolean
+  meter?: boolean
 }
 
 export interface TransformStats {
@@ -108,6 +109,8 @@ export interface TransformStats {
   toolsPrunedTok?: number
   toolsPrunedNow?: number
   toolsRequests?: number
+  // The meter's own cost, set by the hook after the transform pass.
+  meterTok?: number
 }
 
 // Stats of the block-protocol walker (transformBody): a strict subset of TransformStats.
@@ -131,6 +134,8 @@ export interface BodyStats {
   toolsRequests?: number
   purgedCount?: number
   purgedBytes?: number
+  // The meter's own cost, set by the hook after the transform pass.
+  meterTok?: number
 }
 
 // {name, args} of the shell command that produced a tool result (correlated upstream

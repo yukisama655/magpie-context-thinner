@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { onRequest } from "../hooks.ts"
+import { bufferRows } from "../lib/page.ts"
 import type { AgentBody } from "../lib/types.ts"
 
 // Every def body needs >= FOLD_MIN_BODY_LINES (4) lines or formatCodeFold declines by design.
@@ -149,4 +150,44 @@ test("onRequest: tool pruning is not reverted by the inflation guard", async () 
   if (!out || !Array.isArray(out.tools)) throw new Error("onRequest returned no body")
   const names = out.tools.map((t) => t?.function?.name || t?.name || "")
   if (names.includes("huge_unused_tool")) throw new Error(`prune was reverted by the inflation guard: ${JSON.stringify(names)}`)
+})
+
+// The meter is worth an end-to-end test and not only a unit one: parseOptions is the only place the
+// flag is read, and an engine key missing from ENGINE_KEYS is dropped silently with a warning nobody
+// sees. Turning the flag on and finding the line in the body is what proves the wiring.
+test("onRequest: meter on puts one line in the newest user message, off leaves the body alone", async () => {
+  const root = env()
+  try {
+    const make = (): AgentBody => ({
+      model: "test-model",
+      messages: [
+        { role: "system", content: "you are a test" },
+        { role: "user", content: "first question" },
+        { role: "assistant", content: "an answer" },
+        { role: "user", content: "second question" },
+      ],
+    })
+    const without = await onRequest(make(), on({}))
+    if (!without || !without.messages) throw new Error("onRequest returned undefined with meter off")
+    if (JSON.stringify(without.messages).includes("[context-thinner:meter]")) throw new Error("meter ran while off")
+
+    const withMeter = await onRequest(make(), on({ meter: true }))
+    if (!withMeter || !withMeter.messages) throw new Error("onRequest returned undefined with meter on")
+    const last = String(withMeter.messages[3].content)
+    if (!last.startsWith("second question")) throw new Error("meter replaced the user text instead of following it")
+    if (!last.includes("[context-thinner:meter]")) throw new Error("meter on did not append the line")
+    if (withMeter.messages.length !== 4) throw new Error("meter changed the message count")
+    if (String(withMeter.messages[1].content) !== "first question") throw new Error("an older user message moved")
+
+    // The price of the meter is recorded, which is the whole point of showing it on the page. Read
+    // it from the publish buffer, not the ledger: that buffer is exactly what the page is built
+    // from, and going through it keeps the test out of the real store file.
+    const rows = bufferRows()
+    const row = rows[rows.length - 1]
+    if (!row) throw new Error("no row reached the page buffer")
+    if (typeof row.meterTok !== "number" || row.meterTok <= 0) throw new Error(`meterTok not priced: ${String(row.meterTok)}`)
+  } finally {
+    delete process.env.HEPHAESTUS_CONTEXT_THINNER_STORE
+    rmSync(root, { recursive: true, force: true })
+  }
 })
