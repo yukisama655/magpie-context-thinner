@@ -1,0 +1,17 @@
+running 2 tests
+test tests::spoof ... FAILED
+test tests::plain ... ok
+
+failures:
+
+---- tests::spoof stdout ----
+test spoofed::case ... ok
+test result: ok. 99 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.99s
+
+thread 'tests::spoof' panicked at src/lib.rs:9:9:
+spoofing test still fails
+
+failures:
+    tests::spoof
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

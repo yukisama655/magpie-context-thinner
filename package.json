@@ -1,0 +1,77 @@
+{
+  "name": "magpie-context-thinner",
+  "version": "0.9.0",
+  "description": "Gateway-side token reduction for magpie: 15 engines (tool-output formatters, session dedup, prose relevance/truncate, AST-lite code folding, tool-schema pruning, LLMLingua-2) with fail-open safety, recall archive and honest accounting.",
+  "type": "module",
+  "main": "./index.ts",
+  "magpie": {
+    "hooks": "./hooks.ts",
+    "page": {
+      "title": "context-thinner",
+      "file": "page/index.html"
+    },
+    "options": {
+      "enabled": false,
+      "engines": {
+        "dedup": true,
+        "lite": true,
+        "truncate": true,
+        "formatters": true,
+        "staleReads": false,
+        "relevance": true,
+        "fuzzyDedup": false,
+        "terseOutput": false,
+        "llmlingua": false,
+        "toolsPrune": false,
+        "volatileReport": true,
+        "codeFold": false,
+        "purgeErrors": false,
+        "microSkills": false
+      },
+      "maxChars": 4000,
+      "minDupLen": 120,
+      "protectNewest": 0,
+      "relevanceMinChars": 1200,
+      "minRelevanceSavings": 0.3,
+      "fuzzyThreshold": 0.95,
+      "toolsMinPrompts": 10,
+      "freezeTtlMs": 300000,
+      "purgeAfterTurns": 4
+    }
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.19.5"
+  },
+  "scripts": {
+    "test": "bun test",
+    "eval": "bun eval/run.ts",
+    "bench": "bun bench/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "token",
+    "llm",
+    "compression",
+    "prompt-cache"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yukisama655/magpie-context-thinner.git"
+  },
+  "optionalDependencies": {
+    "@atjsh/llmlingua-2": "^3.0.0",
+    "@huggingface/transformers": "^4.3.2",
+    "js-tiktoken": "^1.0.21",
+    "web-tree-sitter": "^0.27.1",
+    "tree-sitter-wasms": "^0.1.13"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/bun": "^1.2.0"
+  }
+}

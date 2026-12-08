@@ -1,0 +1,53 @@
+⠋ resolving 0/400
+⠋ resolving 1/400
+⠋ resolving 2/400
+⠋ resolving 3/400
+⠋ resolving 4/400
+⠋ resolving 5/400
+⠋ resolving 6/400
+⠋ resolving 7/400
+⠋ resolving 8/400
+⠋ resolving 9/400
+⠋ resolving 10/400
+⠋ resolving 11/400
+⠋ resolving 12/400
+⠋ resolving 13/400
+⠋ resolving 14/400
+⠋ resolving 15/400
+⠋ resolving 16/400
+⠋ resolving 17/400
+⠋ resolving 18/400
+⠋ resolving 19/400
+⠋ resolving 20/400
+⠋ resolving 21/400
+⠋ resolving 22/400
+⠋ resolving 23/400
+⠋ resolving 24/400
+⠋ resolving 25/400
+⠋ resolving 26/400
+⠋ resolving 27/400
+⠋ resolving 28/400
+⠋ resolving 29/400
+⠋ resolving 30/400
+⠋ resolving 31/400
+⠋ resolving 32/400
+⠋ resolving 33/400
+⠋ resolving 34/400
+⠋ resolving 35/400
+⠋ resolving 36/400
+⠋ resolving 37/400
+⠋ resolving 38/400
+⠋ resolving 39/400
+npm warn deprecated left-pad@1.0.0                      deprecated, see url/0
+npm warn deprecated request@2.88.2                      deprecated, see url/1
+npm warn deprecated uuid@3.4.0                          deprecated, see url/2
+npm warn deprecated rimraf@2.7.1                        deprecated, see url/3
+npm warn deprecated left-pad@1.0.0                      deprecated, see url/4
+npm warn deprecated request@2.88.2                      deprecated, see url/5
+npm warn deprecated uuid@3.4.0                          deprecated, see url/6
+npm warn deprecated rimraf@2.7.1                        deprecated, see url/7
+46 packages are looking for funding
+run `npm fund` for details
+
+found 0 vulnerabilities
+added 52 packages, removed 3 packages, changed 11 packages in 4s

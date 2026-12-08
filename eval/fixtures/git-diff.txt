@@ -1,0 +1,284 @@
+diff --git a/src/a.rs b/src/a.rs
+index 1111111..2222222 100644
+--- a/src/a.rs
++++ b/src/a.rs
+@@ -10,7 +10,7 @@ fn block_0() {
+    let context_0_a = 1;
+    let context_0_b = 2;
+-    let old_0 = compute(0);
++    let new_0 = compute(1);
+    let context_0_c = 3;
+    println!("{}", ctx_0);
+@@ -15,7 +15,7 @@ fn block_1() {
+    let context_1_a = 1;
+    let context_1_b = 2;
+-    let old_1 = compute(1);
++    let new_1 = compute(2);
+    let context_1_c = 3;
+    println!("{}", ctx_1);
+@@ -20,7 +20,7 @@ fn block_2() {
+    let context_2_a = 1;
+    let context_2_b = 2;
+-    let old_2 = compute(2);
++    let new_2 = compute(3);
+    let context_2_c = 3;
+    println!("{}", ctx_2);
+@@ -25,7 +25,7 @@ fn block_3() {
+    let context_3_a = 1;
+    let context_3_b = 2;
+-    let old_3 = compute(3);
++    let new_3 = compute(4);
+    let context_3_c = 3;
+    println!("{}", ctx_3);
+@@ -30,7 +30,7 @@ fn block_4() {
+    let context_4_a = 1;
+    let context_4_b = 2;
+-    let old_4 = compute(4);
++    let new_4 = compute(5);
+    let context_4_c = 3;
+    println!("{}", ctx_4);
+@@ -35,7 +35,7 @@ fn block_5() {
+    let context_5_a = 1;
+    let context_5_b = 2;
+-    let old_5 = compute(5);
++    let new_5 = compute(6);
+    let context_5_c = 3;
+    println!("{}", ctx_5);
+@@ -40,7 +40,7 @@ fn block_6() {
+    let context_6_a = 1;
+    let context_6_b = 2;
+-    let old_6 = compute(6);
++    let new_6 = compute(7);
+    let context_6_c = 3;
+    println!("{}", ctx_6);
+@@ -45,7 +45,7 @@ fn block_7() {
+    let context_7_a = 1;
+    let context_7_b = 2;
+-    let old_7 = compute(7);
++    let new_7 = compute(8);
+    let context_7_c = 3;
+    println!("{}", ctx_7);
+@@ -50,7 +50,7 @@ fn block_8() {
+    let context_8_a = 1;
+    let context_8_b = 2;
+-    let old_8 = compute(8);
++    let new_8 = compute(9);
+    let context_8_c = 3;
+    println!("{}", ctx_8);
+@@ -55,7 +55,7 @@ fn block_9() {
+    let context_9_a = 1;
+    let context_9_b = 2;
+-    let old_9 = compute(9);
++    let new_9 = compute(10);
+    let context_9_c = 3;
+    println!("{}", ctx_9);
+@@ -60,7 +60,7 @@ fn block_10() {
+    let context_10_a = 1;
+    let context_10_b = 2;
+-    let old_10 = compute(10);
++    let new_10 = compute(11);
+    let context_10_c = 3;
+    println!("{}", ctx_10);
+@@ -65,7 +65,7 @@ fn block_11() {
+    let context_11_a = 1;
+    let context_11_b = 2;
+-    let old_11 = compute(11);
++    let new_11 = compute(12);
+    let context_11_c = 3;
+    println!("{}", ctx_11);
+@@ -70,7 +70,7 @@ fn block_12() {
+    let context_12_a = 1;
+    let context_12_b = 2;
+-    let old_12 = compute(12);
++    let new_12 = compute(13);
+    let context_12_c = 3;
+    println!("{}", ctx_12);
+@@ -75,7 +75,7 @@ fn block_13() {
+    let context_13_a = 1;
+    let context_13_b = 2;
+-    let old_13 = compute(13);
++    let new_13 = compute(14);
+    let context_13_c = 3;
+    println!("{}", ctx_13);
+@@ -80,7 +80,7 @@ fn block_14() {
+    let context_14_a = 1;
+    let context_14_b = 2;
+-    let old_14 = compute(14);
++    let new_14 = compute(15);
+    let context_14_c = 3;
+    println!("{}", ctx_14);
+@@ -85,7 +85,7 @@ fn block_15() {
+    let context_15_a = 1;
+    let context_15_b = 2;
+-    let old_15 = compute(15);
++    let new_15 = compute(16);
+    let context_15_c = 3;
+    println!("{}", ctx_15);
+@@ -90,7 +90,7 @@ fn block_16() {
+    let context_16_a = 1;
+    let context_16_b = 2;
+-    let old_16 = compute(16);
++    let new_16 = compute(17);
+    let context_16_c = 3;
+    println!("{}", ctx_16);
+@@ -95,7 +95,7 @@ fn block_17() {
+    let context_17_a = 1;
+    let context_17_b = 2;
+-    let old_17 = compute(17);
++    let new_17 = compute(18);
+    let context_17_c = 3;
+    println!("{}", ctx_17);
+@@ -100,7 +100,7 @@ fn block_18() {
+    let context_18_a = 1;
+    let context_18_b = 2;
+-    let old_18 = compute(18);
++    let new_18 = compute(19);
+    let context_18_c = 3;
+    println!("{}", ctx_18);
+@@ -105,7 +105,7 @@ fn block_19() {
+    let context_19_a = 1;
+    let context_19_b = 2;
+-    let old_19 = compute(19);
++    let new_19 = compute(20);
+    let context_19_c = 3;
+    println!("{}", ctx_19);
+@@ -110,7 +110,7 @@ fn block_20() {
+    let context_20_a = 1;
+    let context_20_b = 2;
+-    let old_20 = compute(20);
++    let new_20 = compute(21);
+    let context_20_c = 3;
+    println!("{}", ctx_20);
+@@ -115,7 +115,7 @@ fn block_21() {
+    let context_21_a = 1;
+    let context_21_b = 2;
+-    let old_21 = compute(21);
++    let new_21 = compute(22);
+    let context_21_c = 3;
+    println!("{}", ctx_21);
+@@ -120,7 +120,7 @@ fn block_22() {
+    let context_22_a = 1;
+    let context_22_b = 2;
+-    let old_22 = compute(22);
++    let new_22 = compute(23);
+    let context_22_c = 3;
+    println!("{}", ctx_22);
+@@ -125,7 +125,7 @@ fn block_23() {
+    let context_23_a = 1;
+    let context_23_b = 2;
+-    let old_23 = compute(23);
++    let new_23 = compute(24);
+    let context_23_c = 3;
+    println!("{}", ctx_23);
+@@ -130,7 +130,7 @@ fn block_24() {
+    let context_24_a = 1;
+    let context_24_b = 2;
+-    let old_24 = compute(24);
++    let new_24 = compute(25);
+    let context_24_c = 3;
+    println!("{}", ctx_24);
+@@ -135,7 +135,7 @@ fn block_25() {
+    let context_25_a = 1;
+    let context_25_b = 2;
+-    let old_25 = compute(25);
++    let new_25 = compute(26);
+    let context_25_c = 3;
+    println!("{}", ctx_25);
+@@ -140,7 +140,7 @@ fn block_26() {
+    let context_26_a = 1;
+    let context_26_b = 2;
+-    let old_26 = compute(26);
++    let new_26 = compute(27);
+    let context_26_c = 3;
+    println!("{}", ctx_26);
+@@ -145,7 +145,7 @@ fn block_27() {
+    let context_27_a = 1;
+    let context_27_b = 2;
+-    let old_27 = compute(27);
++    let new_27 = compute(28);
+    let context_27_c = 3;
+    println!("{}", ctx_27);
+@@ -150,7 +150,7 @@ fn block_28() {
+    let context_28_a = 1;
+    let context_28_b = 2;
+-    let old_28 = compute(28);
++    let new_28 = compute(29);
+    let context_28_c = 3;
+    println!("{}", ctx_28);
+@@ -155,7 +155,7 @@ fn block_29() {
+    let context_29_a = 1;
+    let context_29_b = 2;
+-    let old_29 = compute(29);
++    let new_29 = compute(30);
+    let context_29_c = 3;
+    println!("{}", ctx_29);
+@@ -160,7 +160,7 @@ fn block_30() {
+    let context_30_a = 1;
+    let context_30_b = 2;
+-    let old_30 = compute(30);
++    let new_30 = compute(31);
+    let context_30_c = 3;
+    println!("{}", ctx_30);
+@@ -165,7 +165,7 @@ fn block_31() {
+    let context_31_a = 1;
+    let context_31_b = 2;
+-    let old_31 = compute(31);
++    let new_31 = compute(32);
+    let context_31_c = 3;
+    println!("{}", ctx_31);
+@@ -170,7 +170,7 @@ fn block_32() {
+    let context_32_a = 1;
+    let context_32_b = 2;
+-    let old_32 = compute(32);
++    let new_32 = compute(33);
+    let context_32_c = 3;
+    println!("{}", ctx_32);
+@@ -175,7 +175,7 @@ fn block_33() {
+    let context_33_a = 1;
+    let context_33_b = 2;
+-    let old_33 = compute(33);
++    let new_33 = compute(34);
+    let context_33_c = 3;
+    println!("{}", ctx_33);
+@@ -180,7 +180,7 @@ fn block_34() {
+    let context_34_a = 1;
+    let context_34_b = 2;
+-    let old_34 = compute(34);
++    let new_34 = compute(35);
+    let context_34_c = 3;
+    println!("{}", ctx_34);
+@@ -185,7 +185,7 @@ fn block_35() {
+    let context_35_a = 1;
+    let context_35_b = 2;
+-    let old_35 = compute(35);
++    let new_35 = compute(36);
+    let context_35_c = 3;
+    println!("{}", ctx_35);
+@@ -190,7 +190,7 @@ fn block_36() {
+    let context_36_a = 1;
+    let context_36_b = 2;
+-    let old_36 = compute(36);
++    let new_36 = compute(37);
+    let context_36_c = 3;
+    println!("{}", ctx_36);
+@@ -195,7 +195,7 @@ fn block_37() {
+    let context_37_a = 1;
+    let context_37_b = 2;
+-    let old_37 = compute(37);
++    let new_37 = compute(38);
+    let context_37_c = 3;
+    println!("{}", ctx_37);
+@@ -200,7 +200,7 @@ fn block_38() {
+    let context_38_a = 1;
+    let context_38_b = 2;
+-    let old_38 = compute(38);
++    let new_38 = compute(39);
+    let context_38_c = 3;
+    println!("{}", ctx_38);
+@@ -205,7 +205,7 @@ fn block_39() {
+    let context_39_a = 1;
+    let context_39_b = 2;
+-    let old_39 = compute(39);
++    let new_39 = compute(40);
+    let context_39_c = 3;
+    println!("{}", ctx_39);

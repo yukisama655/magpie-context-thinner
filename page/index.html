@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>context-thinner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<div>
+<h1>context-thinner</h1>
+<div class="sub" id="window">loading…</div>
+</div>
+<div class="live"><span class="dot" id="dot"></span><span class="sub" id="updated"></span></div>
+</header>
+
+<div id="empty" class="empty" hidden></div>
+
+<div id="body" hidden>
+<section class="panel cards" id="cards"></section>
+
+<section class="panel">
+<div class="panel-head">
+<h2>Savings per request</h2>
+<div class="tabs" id="tabs">
+<button type="button" data-metric="pct" aria-pressed="true">Ratio</button>
+<button type="button" data-metric="tok" aria-pressed="false">Tokens</button>
+</div>
+</div>
+<div class="chart"><div class="bars" id="bars"></div></div>
+<div class="ticks" id="ticks"></div>
+</section>
+
+<section class="panel">
+<div class="panel-head"><h2>Engines</h2></div>
+<table>
+<thead><tr><th>State</th><th>Engine</th><th class="num">Hits</th><th class="num">Saved</th></tr></thead>
+<tbody id="engines"></tbody>
+</table>
+</section>
+
+<section class="panel">
+<div class="panel-head"><h2>Most recent requests</h2></div>
+<table>
+<thead><tr><th>Time</th><th>Agent</th><th class="num">In</th><th class="num">Out</th><th class="num">Saved</th><th>Ratio</th></tr></thead>
+<tbody id="recent"></tbody>
+</table>
+</section>
+</div>
+
+<footer><span id="note"></span><span id="engineNote"></span></footer>
+</main>
+
+<script src="_magpie/bridge.js"></script>
+<script src="strings.js"></script>
+<script src="stats.js"></script>
+<script src="view.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
